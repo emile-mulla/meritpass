@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MeritPass | Displaced &amp; Refugee Talent Assessor</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Lightweight QR Code Generator -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="container topbar-inner">
+      <div class="brand-lockup">
+        <!-- Custom SVG App Logo -->
+        <div class="app-logo" aria-hidden="true">
+          <svg width="52" height="52" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="64" height="64" rx="14" fill="rgba(255,255,255,0.14)" />
+            <path d="M32 10L50 18V31C50 42.6 42.3 53.2 32 56C21.7 53.2 14 42.6 14 31V18L32 10Z" fill="#0D9488" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M24.5 32.5L29.5 37.5L40 26.5" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="41" y="41" width="13" height="13" rx="2.5" fill="#093256" stroke="#FFFFFF" stroke-width="1.5"/>
+            <rect x="44" y="44" width="3" height="3" fill="#FFFFFF"/>
+            <rect x="49" y="44" width="3" height="3" fill="#FFFFFF"/>
+            <rect x="44" y="49" width="3" height="3" fill="#FFFFFF"/>
+            <rect x="49" y="49" width="3" height="3" fill="#5EEAD4"/>
+          </svg>
+        </div>
+        <div>
+          <span class="badge">Displaced &amp; Refugee Talent Inclusion • Track 1: Credential Recognition</span>
+          <h1>MeritPass</h1>
+          <p class="subtitle">Prior-Learning &amp; Portfolio Assessor with QR-Authenticated Digital Credentials</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Step Progress Indicator -->
+    <div class="stepper no-print">
+      <div class="step-pill active" id="pill-1">1. Displaced Talent Profile</div>
+      <div class="step-pill" id="pill-2">2. Scenario Diagnostic</div>
+      <div class="step-pill" id="pill-3">3. Verified Dossier &amp; MeritPass</div>
+    </div>
+
+    <!-- Alert / Completion Notification Banner -->
+    <div id="alertBox" class="alert hidden no-print" role="status" aria-live="polite"></div>
+
+    <!-- STEP 1: CANDIDATE PROFILE & PORTFOLIO -->
+    <section id="step-1" class="card">
+      <div class="card-header">
+        <h2>Step 1: Claimed Experience, Documents &amp; Work Sample</h2>
+      </div>
+      <p class="muted">Built for refugees and displaced professionals whose certificates or transcripts were lost, left behind, or remain unrecognized in host countries.</p>
+
+      <form id="profileForm">
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="candidateName">Full Name (or Alias)</label>
+            <input type="text" id="candidateName" required placeholder="e.g., Amina Hassan" />
+          </div>
+          <div class="form-group">
+            <label for="sex">Sex</label>
+            <select id="sex" required>
+              <option value="">Select sex...</option>
+              <option value="Female">Female</option>
+              <option value="Male">Male</option>
+              <option value="Non-Binary">Non-Binary</option>
+              <option value="Prefer not to say">Prefer not to say</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="countryOfOrigin">Country of Origin</label>
+            <input type="text" id="countryOfOrigin" required placeholder="e.g., Somalia, South Sudan, DRC, Ethiopia" />
+          </div>
+          <div class="form-group">
+            <label for="highestLevelAttended">Highest Level Attended</label>
+            <select id="highestLevelAttended" required>
+              <option value="">Select highest level attended...</option>
+              <option value="Primary / Basic Education">Primary / Basic Education</option>
+              <option value="Secondary / High School">Secondary / High School</option>
+              <option value="TVET / Vocational Training">TVET / Vocational Training</option>
+              <option value="Bachelor's / University">Bachelor's / University</option>
+              <option value="Postgraduate / Master's / Doctorate">Postgraduate / Master's / Doctorate</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- ID Type Choice + ID Number Box -->
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="idType">ID Document Type</label>
+            <select id="idType" required>
+              <option value="">Select ID type...</option>
+              <option value="Refugee ID / Mandate Card">Refugee ID / Mandate Card</option>
+              <option value="Asylum Seeker Pass / Attestation">Asylum Seeker Pass / Attestation</option>
+              <option value="National ID Card">National ID Card</option>
+              <option value="Passport / Travel Document">Passport / Travel Document</option>
+              <option value="Camp / NGO Registration ID">Camp / NGO Registration ID</option>
+              <option value="Other / No Formal ID">Other / No Formal ID</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="idNumber">ID Number / Reference Code</label>
+            <input type="text" id="idNumber" required placeholder="e.g., REF-KE-2024-88412 or N/A" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="targetRole">Target Job Role</label>
+            <input type="text" id="targetRole" required placeholder="e.g., Data Analyst, Software Developer, Nurse, Electrician, Accountant" />
+          </div>
+          <div class="form-group">
+            <label for="yearsExp">Years of Practical Experience</label>
+            <input type="number" id="yearsExp" min="0" max="40" step="0.5" required placeholder="e.g., 3.5" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="missingDocs">Displacement &amp; Credential Context</label>
+          <input type="text" id="missingDocs" placeholder="e.g., Degree transcript left behind during displacement" />
+        </div>
+
+        <!-- Employer or Trainer Reference -->
+        <div class="form-section-box">
+          <h3 class="sub-heading">Employer or Trainer Reference</h3>
+          <div class="grid-3">
+            <div class="form-group">
+              <label for="refName">Referee Name &amp; Title</label>
+              <input type="text" id="refName" placeholder="e.g., Samuel Otieno, Lead Trainer" />
+            </div>
+            <div class="form-group">
+              <label for="refOrg">Employer / TVET / Organization</label>
+              <input type="text" id="refOrg" placeholder="e.g., Kakuma Tech Hub / St. Mary's Clinic" />
+            </div>
+            <div class="form-group">
+              <label for="refContact">Reference Contact (Phone / Email)</label>
+              <input type="text" id="refContact" placeholder="e.g., +254 700 000 000 or ref@org.org" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Uploads: Passport Photo, CV, Portfolio -->
+        <div class="form-section-box">
+          <h3 class="sub-heading">Uploads: Passport Photo, CV &amp; Portfolio</h3>
+          <div class="grid-3">
+            <div class="form-group">
+              <label for="passportPhoto">Passport-Size Photo (JPG / PNG)</label>
+              <input type="file" id="passportPhoto" accept="image/jpeg,image/png,image/webp" />
+              <div id="photoPreviewWrap" class="photo-preview hidden">
+                <img id="photoPreviewImg" alt="Passport photo preview" />
+                <span id="photoFileName" class="file-caption"></span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="cvFile">CV / Resume (PDF, DOC, DOCX, TXT)</label>
+              <input type="file" id="cvFile" accept=".pdf,.doc,.docx,.txt,.md" />
+              <div id="cvFileMeta" class="file-caption"></div>
+            </div>
+            <div class="form-group">
+              <label for="portfolioFile">Portfolio File (ZIP, PDF, Code, Image)</label>
+              <input type="file" id="portfolioFile" accept=".zip,.pdf,.png,.jpg,.jpeg,.py,.sql,.js,.html,.css,.txt,.md" />
+              <div id="portfolioFileMeta" class="file-caption"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="experienceSummary">Work History, Tools &amp; Responsibilities</label>
+          <textarea id="experienceSummary" rows="4" required placeholder="Describe projects you delivered in your home or host country, tools/software used, and problems solved..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="portfolioSample">Portfolio / Code / Workflow Sample (Optional but Recommended)</label>
+          <textarea id="portfolioSample" rows="4" placeholder="Paste a code snippet, SQL query, project architecture, clinical SOP, or technical workflow you created..."></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="generateQuestionsBtn" class="btn btn-primary">
+            Generate 5-Question Diagnostic →
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- STEP 2: 5-QUESTION DIAGNOSTIC -->
+    <section id="step-2" class="card hidden">
+      <div class="card-header">
+        <div>
+          <h2>Step 2: Practical Competency Diagnostic</h2>
+          <p id="roleTargetBanner" class="muted"></p>
+        </div>
+      </div>
+
+      <form id="diagnosticForm">
+        <div id="questionsContainer"></div>
+
+        <div class="actions space-between">
+          <button type="button" id="backToStep1Btn" class="btn btn-outline">← Back to Profile</button>
+          <button type="submit" id="evaluateBtn" class="btn btn-primary">
+            Verify Skills &amp; Issue MeritPass →
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- STEP 3: VERIFIED COMPETENCY DOSSIER + QR CERTIFICATE -->
+    <section id="step-3" class="card hidden">
+      <div class="card-header no-print">
+        <h2>Step 3: Verified MeritPass Certificate, Dossier &amp; Career Guidance</h2>
+        <div class="btn-group">
+          <button type="button" id="simulateScanBtn" class="btn btn-secondary">Verify QR Credential</button>
+          <button type="button" id="downloadCertPngBtn" class="btn btn-outline">Download MeritPass PNG</button>
+          <button type="button" id="printDossierBtn" class="btn btn-primary">Print / Save PDF</button>
+        </div>
+      </div>
+
+      <!-- OFFICIAL DIGITAL CERTIFICATE WITH QR CODE -->
+      <div id="digitalCertificate" class="cert-frame">
+        <div class="cert-border">
+          <div class="cert-top">
+            <div>
+              <span class="cert-issuer">MERITPASS • PRIOR LEARNING &amp; COMPETENCY AUTHORITY</span>
+              <h3 class="cert-title">Certificate of Verified Practical Competency</h3>
+            </div>
+            <div class="cert-seal">VERIFIED<br/>MERIT</div>
+          </div>
+
+          <div class="cert-identity-row">
+            <div id="certPhotoBox" class="cert-photo-box hidden">
+              <img id="certPhotoImg" alt="Candidate passport photo" />
+            </div>
+            <div>
+              <p class="cert-intro">This certifies that</p>
+              <div id="certCandidateName" class="cert-recipient">Candidate Name</div>
+              <p class="cert-body">
+                has successfully completed a scenario-based technical competency evaluation and portfolio audit in recognition of prior learning, demonstrating verified proficiency as:
+              </p>
+            </div>
+          </div>
+
+          <div id="certRoleTitle" class="cert-role">Standardized Role Title</div>
+          <div id="certEquivalence" class="cert-tier">Competency Tier &amp; Equivalence</div>
+
+          <div id="certSkillsChips" class="cert-chips"></div>
+
+          <div class="cert-footer">
+            <div class="cert-meta">
+              <div><strong>MeritPass ID:</strong> <span id="certIdDisplay">MP-0000-0000</span></div>
+              <div><strong>Origin &amp; Sex:</strong> <span id="certOriginSexDisplay">—</span></div>
+              <div><strong>ID Document:</strong> <span id="certIdDetailsDisplay">—</span></div>
+              <div><strong>Highest Level Attended:</strong> <span id="certHighestLevelDisplay">—</span></div>
+              <div><strong>Reference:</strong> <span id="certReferenceDisplay">—</span></div>
+              <div><strong>Attachments:</strong> <span id="certAttachmentsDisplay">—</span></div>
+              <div><strong>SHA-256 Digest:</strong> <code id="certHashDisplay">0000000000000000</code></div>
+              <div><strong>Issued Date:</strong> <span id="certDateDisplay"></span></div>
+              <div><strong>Readiness Score:</strong> <span id="certScoreDisplay"></span></div>
+            </div>
+            <div class="cert-qr-box">
+              <div id="qrcode"></div>
+              <span class="qr-caption">Scan to Authenticate</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DETAILED RUBRIC, BRIDGING ROADMAP & CAREER REFERRALS -->
+      <div id="dossierOutput"></div>
+
+      <div class="actions space-between no-print">
+        <button type="button" id="restartBtn" class="btn btn-outline">Start New Assessment</button>
+        <button type="button" id="downloadJsonBtn" class="btn btn-outline">Export Signed JSON</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- EMPLOYER QR VERIFICATION MODAL -->
+  <div id="verifyModal" class="modal-backdrop hidden no-print">
+    <div class="modal-card">
+      <div class="verify-header">
+        <span class="verify-badge">✓ CRYPTOGRAPHICALLY AUTHENTIC</span>
+        <button type="button" id="closeVerifyModalBtn" class="btn-close">✕</button>
+      </div>
+      <h3>Employer MeritPass Verification</h3>
+      <p class="muted" style="margin-bottom:0.75rem;">
+        This digital credential's SHA-256 signature matches the issued MeritPass authority record.
+      </p>
+      <div id="verifyModalDetails" class="verify-details"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
